@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream: #f8f1e4;
+  --color-bordeaux: #7a1f1f;
+  --color-terracotta: #b5563a;
+  --color-gold: #c8a24a;
+  --color-ink: #1f1a14;
+}
+
+html,
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-6 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-bordeaux px-6 py-3
+           text-sm font-medium uppercase tracking-[0.18em] text-cream transition
+           hover:bg-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-bordeaux/40
+           px-6 py-3 text-sm font-medium uppercase tracking-[0.18em] text-bordeaux transition
+           hover:bg-bordeaux hover:text-cream;
+  }
+
+  .section-eyebrow {
+    @apply inline-block text-xs font-medium uppercase tracking-[0.4em] text-terracotta;
+  }
+
+  .section-title {
+    @apply font-display text-4xl leading-tight text-ink md:text-5xl lg:text-6xl;
+  }
+
+  .divider-ornament {
+    @apply mx-auto my-4 flex h-4 w-40 items-center justify-center;
+  }
+
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: "";
+    @apply h-px flex-1 bg-gold/40;
+  }
+
+  .divider-ornament::after {
+    @apply ml-3;
+  }
+
+  .divider-ornament::before {
+    @apply mr-3;
+  }
+}
+
+::selection {
+  background: var(--color-bordeaux);
+  color: var(--color-cream);
+}
